@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Pada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            line-height: 1.95;
+            color: #2a2a2a;
+            background: #fafafa;
+            min-height: 100vh;
+            padding: 0;
+            margin: 0;
+            letter-spacing: 0.3px;
+        }
+
+        .wrapper {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            width: 240px;
+            margin-right: 50px;
+            padding: 20px 0;
+        }
+
+        nav {
+            background: white;
+            padding: 25px 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e8e8e8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        nav a {
+            color: #2a2a2a;
+            text-decoration: none;
+            display: block;
+            padding: 12px 15px;
+            margin: 4px 0;
+            font-size: 0.95em;
+            border-left: 3px solid transparent;
+            transition: all 0.25s ease;
+            letter-spacing: 0.2px;
+        }
+
+        nav a:hover {
+            background: #f8f8f8;
+            border-left-color: #4a5568;
+            padding-left: 18px;
+        }
+
+        nav a.active {
+            background: #f5f5f5;
+            border-left-color: #2a2a2a;
+            font-weight: 600;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 900px;
+            padding: 50px 60px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e8e8e8;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 0 60px 0;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: #2a2a2a;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+            font-weight: normal;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Times New Roman', serif;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #4a5568;
+            font-style: italic;
+            margin-top: 15px;
+            letter-spacing: 0.5px;
+            font-weight: 300;
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        section {
+            margin-bottom: 90px;
+            padding: 0;
+            position: relative;
+        }
+
+        section:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            bottom: -45px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        h2 {
+            color: #1a1a1a;
+            font-size: 2.2em;
+            margin-bottom: 35px;
+            margin-top: 10px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #2a2a2a;
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        h2 + p {
+            margin-top: 5px;
+        }
+
+        h2 + p {
+            margin-top: 5px;
+        }
+
+        h3 {
+            color: #2a2a2a;
+            font-size: 1.5em;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            margin-bottom: 22px;
+            font-size: 1.05em;
+            text-align: justify;
+            max-width: 75ch;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        img {
+            max-width: 600px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 30px auto;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            background: white;
+            padding: 2px;
+        }
+
+        .image-caption {
+            text-align: center;
+            font-style: italic;
+            color: #4a5568;
+            margin-top: -5px;
+            margin-bottom: 35px;
+            font-size: 0.9em;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .image-caption a {
+            color: #4a5568;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        .image-caption a:hover {
+            color: #2a2a2a;
+        }
+
+        iframe {
+            display: block;
+            margin: 35px auto;
+            max-width: 600px;
+            width: 100%;
+            height: 338px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        ul {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        #sources ol {
+            list-style: decimal;
+            margin-left: 30px;
+            line-height: 2;
+        }
+
+        #sources li {
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+
+        a {
+            color: #4a5568;
+            text-decoration: underline;
+            transition: color 0.2s;
+        }
+
+        a:hover {
+            color: #2a2a2a;
+        }
+
+        /* Citation styling - numbers in parentheses will appear lighter */
+        .citation {
+            color: #6a6a6a;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 1024px) {
+            .wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+                border-left: none;
+                border-bottom: 2px solid transparent;
+            }
+
+            nav a:hover,
+            nav a.active {
+                border-left: none;
+                border-bottom-color: #2a2a2a;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 25px;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            header {
+                padding: 40px 0 50px 0;
+                margin-bottom: 50px;
+            }
+
+            h1 {
+                font-size: 2.2em;
+                letter-spacing: 1px;
+            }
+
+            header p {
+                font-size: 1.1em;
+            }
+
+            h2 {
+                font-size: 1.8em;
+                letter-spacing: 0.5px;
+                margin-bottom: 30px;
+            }
+
+            section {
+                margin-bottom: 70px;
+            }
+
+            p {
+                max-width: 100%;
+            }
+
+            img {
+                max-width: 100%;
+            }
+
+            iframe {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <aside class="sidebar">
+            <nav>
+                <a href="#general-info" class="nav-link">General Information</a>
+                <a href="#buddhism" class="nav-link">Buddhism</a>
+                <a href="#hinduism" class="nav-link">Hinduism</a>
+                <a href="#islam-christianity" class="nav-link">Islam & Christianity</a>
+                <a href="#pilgrimage" class="nav-link">Intercultural Pilgrimage</a>
+                <a href="#sources" class="nav-link">Sources</a>
+            </nav>
+        </aside>
+
+        <div class="container">
+            <header>
+                <h1>Sri Pada</h1>
+                <p>Religions of India - Hunter Rice</p>
+            </header>
+
+            <!-- General Information Section -->
+            <section id="general-info">
+                <h2>General Information</h2>
+            
+            <img src="Sri Pada Project/Images/Pasted image 20251121223402.png" alt="Map showing Sri Pada's location">
+            <p class="image-caption">Map showing Sri Pada's location <a href="https://www.britannica.com/place/Adams-Peak">(source)</a></p>
+
+            <p>Sri Pada is a 7,360 ft mountain deep within Sri Lanka that acts as a Sacred site to many Buddhists, Hindus, Muslims, and Christians. The name Sri Pada comes from the Sinhala words sri, meaning sacred, and pada meaning foot(1). This is because there is a mysterious foot shaped indentation on a boulder. Over the years, different measurements of the footprint have been recorded. Today, the foot is said to be about 5ft long. It is encased in a golden structure said to be similar to a Christian reliquary(4).</p>
+
+            <img src="Sri Pada Project/Images/Pasted image 20251126212302.jpg" alt="Aerial view of Sri Pada">
+            <p class="image-caption">Aerial view of Sri Pada <a href="https://www.facebook.com/BeautifulPlacesinSriLanka/posts/%F0%9D%90%92%F0%9D%90%AB%F0%9D%90%A2-%F0%9D%90%8F%F0%9D%90%9A%F0%9D%90%9D%F0%9D%90%9A-%F0%9D%90%80%F0%9D%90%9D%F0%9D%90%9A%F0%9D%90%A6%F0%9D%90%AC-%F0%9D%90%8F%F0%9D%90%9E%F0%9D%90%9A%F0%9D%90%A4-sri-pada-also-known-as-adams-peak-is-a-2243m-7359-ft-mountai/786120237066129/">(source)</a></p>
+
+            <p>Each of these unique faiths have different claims on whose footprint this is. Buddhists believe it belongs to Lord Buddha, for Muslims and Christians it belongs to Adam or the Prophet Adam(Although some Christians credit it to St. Thomas), and Hindus believe it to belong to Shiva or Hanuman.  Despite disputes on whose foot left this mark, the mountain is recognized as a shared sacred site where members of various religions bond over the shared effort of climbing the mountain(3). This religious tolerance is not completely consistent throughout history. While there are records like that of 14th century European monk Giovanni de Marignolli saying the Buddhist monks there treated him "as one of their own", others show that there was conflict at different points in history. For example, before 929, it is said that Buddhists prevented Muslim traders from visiting the site(1).</p>
+
+            <p>Those who wish to see the mountain's top often start around 2:30am so they can reach the peak in time to see the sunrise. A large reason for the want to get there before sunrise is to see a beautiful floating triangle that is the mountain's shadow. As the sun rises from the east, everyone at the peak of Sri Pada gathers to the west side to view the shadow, which has been described as floating in the sky(3). As the sun shows itself more, the shadow quickly falls to the mountain's base and disappears. The triangle has symbolic significance for different religions, for example it could be seen to symbolize the Triple Gem or Holy Trinity(4).</p>
+
+            <img src="Sri Pada Project/Images/Pasted image 20251123182637.png" alt="Shadow of Sri Pada at dawn">
+            <p class="image-caption">Shadow of Sri Pada at dawn <a href="https://mainichi.jp/english/articles/20160413/p2a/00m/0na/019000c">(source)</a></p>
+        </section>
+
+        <!-- Buddhism Section -->
+        <section id="buddhism">
+            <h2>Buddhism</h2>
+
+            <p>The Buddhist population of course believe that the footprint belongs to Lord Buddha. To Buddhists, this is the most sacred mountain in the world(4). Buddhists in all three major sects follow this belief. There are some claims that early in the religion, aniconism was practiced meaning that there was a discouragement in physical representation of the Buddha. Because of this, portrayal by footprints and bodhi trees was and still is widespread. Huntington claims that images of the buddha hold less devotional weight than symbols(11). The footprint is a sign of the Buddha's physical passing, emphasizing that his teachings still remain in the world. The Buddha was quoted saying "In the future, intelligent beings will see the scriptures and understand. Those of less intelligence will wonder whether the Buddha appeared in the world. In order to remove their doubts, I have set my footprints in stone."(7).</p>
+
+            <img src="Sri Pada Project/Images/Pasted image 20251123173812.png" alt="Buddhist monk honors the footprint">
+            <p class="image-caption">Buddhist monk honors the footprint <a href="https://sacredsites.com/asia/sri_lanka/sacred_sites_of_sri_lanka.html">(source)</a></p>
+
+            <p>Within the Theravada tradition the Buddha is believed to have made three legendary visits to the island, and on the final voyage he purposefully impressed his footprint onto the summit of Sri Pada. After doing so, he flew to Dighavapi. Theravada accounts also hold that all four Buddhas of the present cosmic era visited the island, reinforcing Sri Lanka's place within a sacred geography shaped by Buddha-visit traditions. After his enlightenment, the Buddha no longer left visible footprints except by deliberate choice for the spiritual benefit of his followers. This particular footprint was left for Saman, the guardian deity of Sri Pada and of the Sabaragamuwa province in which the mountain lies. Tradition maintains that Saman continues to protect pilgrims who make the ascent to the peak (7)(9).</p>
+
+            <img src="Sri Pada Project/Images/Pasted image 20251126212453.jpg" alt="Depiction of Saman">
+            <p class="image-caption">Depiction of Saman <a href="https://www.facebook.com/100082399924151/posts/sumana-saman-%E0%B7%83%E0%B7%94%E0%B6%B8%E0%B6%B1-%E0%B7%83%E0%B6%B8%E0%B6%B1%E0%B7%8A-%E0%B6%AF%E0%B7%99%E0%B7%80%E0%B7%92-one-of-the-main-deities-deva-in-sinhalese-theravada-/490607510362576/">(source)</a></p>
+
+            <p>For Mahayana Buddhists, Sri Pada's significance is rooted in the <em>Lankavatara Sutra</em> or the "Discourse of the Descent into Lanka." In this text, the Buddha and his Bodhisattvas fly to the top of the mountain to engage in a legendary dialogue with the Bodhisattva Mahamati, whose name translates to "Great Wisdom". In this sutra, the Buddha explains that all objects of the world are manifestations of the mind and that all demons could be ridden through his teachings(7).</p>
+        </section>
+
+        <!-- Hinduism Section -->
+        <section id="hinduism">
+            <h2>Hinduism</h2>
+
+            <p>Hindus generally believe that the footprint belongs to Lord Shiva, with Tamil Hindus believing it was from Lord Vishnu or even Hanuman. The belief is that after Lord Shiva performed his world-creative dance that he impressed his footprint on to the mountain. He is said to have done this to "resolve all malicious things in Sri Lanka"(5). Below is a performance of Shiva's dance.</p>
+
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/rylZ63RPN5g?si=U_eM6m0ATDDQmN-k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+            <p>Shiva's dance is significant because it is said that he uses the dance to deconstruct maya. He had come across 3 different representations of illusion and ego manifested as a Tiger, Cobra, and Demon. After defeating each of them, Shiva explains his newly found knowledge by dancing rather than giving a lecture. It represents transformation and awakening(8).</p>
+
+            <img src="Sri Pada Project/Images/Pasted image 20251126204616.jpg" alt="12th century or later sculpture of Shiva as Lord of the Dance">
+            <p class="image-caption">12th century or later sculpture of Shiva as Lord of the Dance <a href="https://portlandartmuseum.org/the-poster-project/shiva-nataraja-shiva-as-lord-of-the-dance/">(source)</a></p>
+
+            <p>The site has many Hindu names related to Lord Shiva such as:</p>
+            <ul>
+                <li>Sivan Adi Padham (Holy Feet of Shiva)</li>
+                <li>Sivan-oli-padam (Shiva's radiant feet)</li>
+                <li>Shivadipadam Mallei (Mountain of Shiva's Footprint)</li>
+            </ul>
+
+            <p>There is also a story which states 3 rivers flow out of Shiva's footprint at the mountaintop. The origins of this story are questioned by at least one Tamil Literary scholar who says there is no myth about this in any of the Puranas(5). This fits with today's geography as the Kelani, Walawe, and Kalu rivers all flow from the Mountain.</p>
+
+            <p>It is difficult to find deeper info on, but note that multiple sources state that some Hindus believe the footprint belongs to Lord Vishnu or Hanuman as well.</p>
+        </section>
+
+        <!-- Islam and Christianity Section -->
+        <section id="islam-christianity">
+            <h2>Islam and Christianity</h2>
+
+            <p>Some Christians and Muslims believe that the Footprint belongs to Adam or The Prophet Adam, earning the mountain's English name of Adam's peak. This means that for these people, Sri Pada plays an important role in being the first place on earth touched by a human being. In both the Qur'an and the Bible, Adam and Eve were forced to live on earth after disobedience. In the Qur'an this meant leaving Jannah, and in the Bible leaving the Garden of Eden(10).</p>
+
+            <img src="Sri Pada Project/Images/Pasted image 20251126205215.jpg" alt="Banishment of Adam and Eve from the Garden of Eden">
+            <p class="image-caption">Banishment of Adam and Eve from the Garden of Eden <a href="https://www.meisterdrucke.ie/fine-art-prints/English-School/1324174/Banishment-of-Adam-and-Eve-from-the-Garden-of-Eden.html">(source)</a></p>
+
+            <p>Older Islamic traditions have the view that Adam was punished by standing on a mountain with one foot. This theme is consistent with early Arabic writing and oral traditions in Sri Lanka. However, this mountain is not explicitly named in the Qur'an, and it is not universally agreed upon where or if this happened. Some claim that the mountain was named Arafat near Mecca. Some Muslims think that this mountain was near Mecca. However, a priest in the Sri Pada temple said that Adam was sent to Sri Pada and Eve was sent to Mecca. After 2 years God reunited them (5). While Adam is not depicted as a giant in the Bible, Christian views in the area do not seem to conflict with this idea.</p>
+
+            <p>When Muslim traders first came to Sri Lanka, they compared many aspects to Jannah. They believed that the island's spices were brought by Adam from paradise. They also believed that gems found in alluvial deposits around the peak were "crystallized tears shed by Adam and Eve when they were expelled from Paradise."(1)</p>
+
+            <img src="Sri Pada Project/Images/Pasted image 20251126205449.jpg" alt="Sri Lankan Gemstones">
+            <p class="image-caption">Sri Lankan Gemstones <a href="https://madly.com/precious-stones-precious-lives-ethical-sourcing-in-sri-lankas-gemstone-mines/">(source)</a></p>
+
+            <p>It is important to note that views within a religion often differ between groups and individuals. Linked here is an example of a form where multiple Muslims claim that because Sri Pada is not mentioned in the Qur'an or in any Hadiths(the claim on Hadiths is not universally consistent), it is not a holy place within their religion <a href="https://islam.stackexchange.com/questions/29342/is-adams-peak-a-sacred-place-for-muslims">(source)</a>. This idea could have become more popular after Iran's Islamic Revolution which has pushed a more Orthodox Islam, and is also when Muslim Pilgrimages began to decline(1).</p>
+
+            <p>Similarly, there are historical accounts of Christians not participating in the pilgrimage. Marco Polo described from his 13th century voyage that he heard they did not believe Adam was ever in that part of the world according to the Holy Scripture. (5) It should also be mentioned that some Christians believe the footprint belongs to St. Thomas, whose gravesite is in Southern India. I speculate that this could have come from the belief that Adam was never in the area, so St. Thomas would be an appropriate alternative. It should also be noted that in 1803 there was a Catholic chapel at the peak, however that no longer exists, showing that views on the mountain's importance can shift a lot over time.</p>
+        </section>
+
+        <!-- Intercultural Pilgrimage Section -->
+        <section id="pilgrimage">
+            <h2>Intercultural Pilgrimage</h2>
+
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/GVumwJkJCUc?si=MXu83VVH9CAqLmL8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+            <p>The climb to Sri Pada's peak usually takes about 4 hours to complete if there are no delays. However, there are often traffic jams which can make the journey take upwards of 6 hours. Individuals in good shape are said to be able to make the journey in less than 2 hours.</p>
+
+            <img src="Sri Pada Project/Images/Pasted image 20251126204102.jpg" alt="Paths to Sri Pada Peaks">
+            <p class="image-caption">Paths to Sri Pada Peaks <a href="https://share.google/images/qvpKuHjg1DrwMnzhg">(source)</a></p>
+
+            <p>All religions share the same pilgrimage season which runs from the full moon of December to the full moon of April/May(1). In recent years, the Sri Lankans have limited hiking the mountain in the offseason for safety and environmental reasons. This has caused controversy because of potential lost tourist money and people wanting to continue hiking in the off season(6).</p>
+        </section>
+
+        <!-- Sources Section -->
+        <section id="sources">
+            <h2>Sources</h2>
+            
+            <ol>
+                <li><a href="https://www.buddhanet.net/e-learning/buddhistworld/sri-pada/">Sri Pada - Buddhism's Most Sacred Mountain, Sri Lanka</a></li>
+                <li><a href="https://www.youtube.com/watch?v=FfdUSG8sezo">Śrī Pāda Pilgrimage: History, Icons and Representations of Saman's Divine Abode</a></li>
+                <li><a href="https://www.youtube.com/watch?v=GVumwJkJCUc">Sri Pada: The Sacred Pilgrimage to the Top of Sri Lanka | adam's peak sri lanka</a></li>
+                <li><a href="https://www.tuljak.com/blog/the-lessons-from-adams-peak">The Lessons From Adam's Peak — Tuljak! Travel Blog</a></li>
+                <li><a href="https://polity.lk/wp-content/uploads/2024/06/HINDU-AND-MUSLIM-CONNECTIONS-TO-SRI-PADA.pdf">HINDU AND MUSLIM CONNECTIONS TO SRI PADA</a></li>
+                <li><a href="https://ceylontoday.lk/2023/04/24/no-more-off-season-sri-pada-hikes/">No more off-season Sri Pada Hikes?</a></li>
+                <li><a href="https://www.nekhor.org/sumanakuta-sri-pada">Sumanakuta: Sri Pada (S) — Nekhor</a></li>
+                <li><a href="https://www.myyogicadventure.com/blog/shivas-cosmic-dance">Shiva's Cosmic Dance</a></li>
+                <li><a href="https://www.wikiwand.com/en/articles/Saman_(deity)">Sumana Saman</a></li>
+                <li><a href="https://youtu.be/wzAPAuniN6E?si=pZD9Pzkq9qthwlLC">Adam & Eve's Story in The Quran vs The Bible | Ustadh Sharif Randhawa</a></li>
+                <li><a href="https://buddhism.lib.ntu.edu.tw/FULLTEXT/JR-ADM/huntin.htm">Early Buddhist art and the theory of aniconism</a></li>
+            </ol>
+        </section>
+        </div>
+    </div>
+
+    <script>
+        // Get all navigation links and sections
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section[id]');
+
+        // Function to update active navigation link
+        function updateActiveNav() {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Update on scroll
+        window.addEventListener('scroll', updateActiveNav);
+
+        // Update on page load
+        updateActiveNav();
+
+        // Smooth scrolling for navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    const offsetTop = targetSection.offsetTop - 20;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
